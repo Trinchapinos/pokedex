@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vikédex</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar-pokedex">
+      <div class="logo">🌲 Vikédex</div>
+      <nav>
+        <a href="#sec-visor">Explorar</a>
+        <a href="#sec-equipo">
+          Mi Equipo (<span id="contador-equipo">0</span>/6)
+        </a>
+      </nav>
+    </header>
+
+    <main class="contenedor">
+      <section class="buscador-sticky">
+        <form id="form-buscar" class="fila-busqueda">
+          <input
+            type="text"
+            id="input-pokemon"
+            placeholder="Nombre del Pokémon (ej. pikachu, gengar...)"
+            required
+          />
+          <button type="submit" id="btn-buscar" class="btn btn-rojo">
+            Buscar
+          </button>
+        </form>
+        <div class="chips">
+          <span>Prueba:</span>
+          <button type="button" class="chip" data-nombre="pikachu">
+            Pikachu
+          </button>
+          <button type="button" class="chip" data-nombre="charizard">
+            Charizard
+          </button>
+          <button type="button" class="chip" data-nombre="gengar">
+            Gengar
+          </button>
+          <button type="button" class="chip" data-nombre="eevee">Eevee</button>
+          <button type="button" class="chip chip-error" data-nombre="agumon">
+            Agumon (Error 404)
+          </button>
+        </div>
+      </section>
+
+      <section id="sec-visor" class="panel">
+        <h2>1. Explorador Vikédex</h2>
+        <p class="subtitulo">
+          Busca a tu Pokémon favorito y añade a tu equipo hasta 6 de ellos.
+        </p>
+        <div id="estado-api" class="banner-estado">
+          Tu Vikédex está lista para explorar. Ingresa el nombre de un Pokémon y
+          haz clic en "Buscar" para ver sus detalles.
+        </div>
+        <div id="visor-pokemon" class="visor-pokemon"></div>
+      </section>
+
+      <section id="sec-equipo" class="panel">
+        <div class="cabecera-equipo">
+          <div>
+            <h2>2. Mi Equipo</h2>
+            <p class="subtitulo">
+              Prueba a capturar hasta 6 Pokémon y libera el equipo cuando
+              quieras.
+            </p>
+          </div>
+          <button type="button" id="btn-vaciar" class="btn-secundario">
+            Liberar equipo
+          </button>
+        </div>
+
+        <div id="estado-captura" class="banner-estado oculto"></div>
+        <div id="grid-equipo" class="grid-equipo"></div>
+      </section>
+    </main>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
